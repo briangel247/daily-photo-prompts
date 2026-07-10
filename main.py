@@ -352,5 +352,7 @@ resp=requests.post(
 resp.raise_for_status()
 text=resp.json()["choices"][0]["message"]["content"]
 
-requests.post(webhook,json={"content":"# ✍️ Daily Writing Prompt\n\n"+text}).raise_for_status()
-print("Posted successfully")
+requests.post(
+    webhook,
+    json={"content":"# 📸 Daily Photo Prompt\n\n" + text}
+).raise_for_status()
