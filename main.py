@@ -348,7 +348,10 @@ resp=requests.post(
    "model":"openai/gpt-oss-20b:free",
  }
 )
-resp.raise_for_status()
+if not resp.ok:
+    print(resp.status_code)
+    print(resp.text)
+    resp.raise_for_status()
 text=resp.json()["choices"][0]["message"]["content"]
 
 requests.post(
